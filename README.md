@@ -1,10 +1,15 @@
-# imgui-starter
+# imgui-logger
 
-Using the provided code provided here you have a base Dear IMGUI project for Windows and macOS. There is a basic CMakefile in this project that includes the necessary files to create an application that brings up just a basic screen.
+Using Dear ImGui I've built a logger to be used in our future assignments in CMPM 123.
 
-You must add a logging system to this code that you will be using THROUGHOUT the quarter. This logging system should do two things.
+Using the Draw function, you will first draw the interface. Which the interface itself has levels of logging for user input into the console, NORMAL(INFO), WARNING, and ERROR. From the interface you can also clear logs and log to the file.
+for example: Logger::GetInstance().Draw("Game Log");
 
-It should be able to log to a Dear IMGUI debug console
-It should also log its output to a file.
+Using the log function you can log in any level you want.
+for example: Logger::GetInstance().Log("System Start", LogLevel::NORMAL);
 
-For the submission, make a branch of this repo and submit a new GitHub URL
+using the saveToFile function you can also save the logs to file (you can do this through the interface as well)
+for example: Logger::GetInstance().ExportLogsToFile()
+
+using the clearLog function you can also clear the log. This can also be done through the interface
+for example: Logger::GetInstance().clearLogs()
